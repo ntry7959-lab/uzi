@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .paper {
+            background: #fff;
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            background-image: linear-gradient(#f1f1f1 1px, transparent 1px);
+            background-size: 100% 2em;
+            line-height: 2em;
+        }
+
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 40px;
+            height: 100%;
+            width: 2px;
+            background: rgba(255, 77, 109, 0.3);
+        }
+
+        h1 {
+            font-family: 'Brush Script MT', cursive;
+            color: #ff4d6d;
+            font-size: 3rem;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #ff4d6d;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2rem;
+            margin-top: 30px;
+        }
+
+        .sticker {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 80px;
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper">
+        <h1>Dear Aneeza Shidaaaaaaaaaaaaaaaaaany,</h1>
+        <p>ASSALAMU ALAIKUM motuu ? </p>
+        <p>Motuu kia hal ha ?</p>
+        <p>Maine tumhare liye kuch khaas banana chaha taake tumhe dikha sakoon ke tum mere liye kitni ahem ho. Tum meri zindagi ka sabse khubsurat hissa ho.</p>
+        <p>Mera ye silly game khelne ke liye aur mera Valentine banne ke liye shukriya. Main wada karta hoon ke hamesha tumhe muskurane ki koshish karunga jaise tum mujhe muskurati ho.</p>
+        <p>Mujhe tumse code se zyada, coffee se zyada, aur lafzon se bhi zyada pyaar hai.</p>
+        <div class="signature">- Forever Yours</div>
+        <div class="sticker">💌</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch My Heart</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .hud {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            text-align: center;
+        }
+
+        h2 { margin: 0; color: #ff4d6d; }
+        p { margin: 5px 0 0; color: #594d4d; }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 30px;
+            cursor: pointer;
+            animation: fall linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #win-screen {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 200;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #ff4d6d;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hud">
+        <h2>Score: <span id="score">0</span>/10</h2>
+        <p>Catch the falling hearts!</p>
+    </div>
+
+    <div id="game-container"></div>
+
+    <div id="win-screen">
+        <h1 style="color: #ff4d6d; font-size: 3rem;">You Won My Heart! 🏆</h1>
+        <p style="font-size: 1.5rem; color: #594d4d;">You are amazing!</p>
+        <a href="proposal.html" class="btn">Claim Your Prize 🎁</a>
+    </div>
+
+    <script>
+        const container = document.getElementById('game-container');
+        const scoreEl = document.getElementById('score');
+        const winScreen = document.getElementById('win-screen');
+        let score = 0;
+        let gameActive = true;
+
+        function createHeart() {
+            if (!gameActive) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 90 + 'vw';
+            heart.style.top = '-50px';
+            
+            const duration = Math.random() * 2 + 3; // 3 to 5 seconds
+            heart.style.animationDuration = duration + 's';
+
+            heart.addEventListener('click', () => {
+                score++;
+                scoreEl.innerText = score;
+                
+                // Play pop sound
+                const audio = new Audio('pop.mp3');
+                audio.play().catch(e => console.log('Audio play failed', e));
+                
+                heart.remove();
+                
+                if (score >= 10) {
+                    gameWin();
+                }
+            });
+
+            container.appendChild(heart);
+
+            // Remove heart after animation
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, duration * 1000);
+        }
+
+        function gameWin() {
+            gameActive = false;
+            winScreen.style.display = 'flex';
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
